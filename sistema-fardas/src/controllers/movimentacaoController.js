@@ -1,4 +1,5 @@
 const Fardamento = require("../models/Fardamento");
+const Movimentacao = require("../models/Movimentacao");
 const Movimentacao = require("../models/movimentacao");
 
 exports.listar = async (req, res) => {
@@ -17,6 +18,9 @@ exports.listar = async (req, res) => {
       ],
     });
 
+    res.render("movimentacao/listar", {
+      movimentacoes: movimentacoes.map((item) => item.get({ plain: true })),
+    });
     const lista = movimentacoes.map((item) => item.get({ plain: true }));
     res.render("movimentacao/listar", { movimentacoes: lista });
   } catch (erro) {
@@ -59,6 +63,10 @@ exports.salvar = async (req, res) => {
 
 exports.editar = async (req, res) => {
   try {
+    const [movimentacao, fardamentos] = await Promise.all([
+      Movimentacao.findByPk(req.params.id),
+      Fardamento.findAll({ raw: true, order: [["id", "ASC"]] }),
+    ]);
     const movimentacao = await Movimentacao.findByPk(req.params.id);
     const fardamentos = await Fardamento.findAll({
       raw: true,

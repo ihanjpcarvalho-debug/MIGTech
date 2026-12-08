@@ -23,6 +23,7 @@
           <td>{{this.observacao}}</td>
           <td>
             <a href="/movimentacoes/{{this.id}}/editar">Editar</a>
+            <form action="/movimentacoes/{{this.id}}/excluir" method="POST" style="display:inline;">
             <form
               action="/movimentacoes/{{this.id}}/excluir"
               method="POST"
@@ -37,4 +38,5 @@
   </table>
 {{else}}
   <p>Nenhuma movimentação cadastrada ainda.</p>
+{{/if}}
 {{/if}}
