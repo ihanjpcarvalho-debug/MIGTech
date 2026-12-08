@@ -73,6 +73,28 @@
       a {
         color: #2f4f4f;
       }
+      .usuario-logado {
+        float: right;
+        font-size: 14px;
+      }
+      .usuario-logado form {
+        display: inline;
+        margin-left: 8px;
+      }
+      .usuario-logado button {
+        background: white;
+        color: #2f4f4f;
+        padding: 4px 10px;
+      }
+      .card-auth {
+        max-width: 380px;
+      }
+      .alerta {
+        background: #fde8e8;
+        color: #9b1c1c;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
     </style>
 
   </head>
@@ -85,20 +107,23 @@
 
       <hr />
 
-      <nav>
-
-        <a href="/">Início</a>
-        |
-
-        <a href="/categorias">Categorias</a>
-        |
-
-        <a href="/fardamentos">Fardamentos</a>
-        |
-
-        <a href="/movimentacoes">Movimentações</a>
-
-      </nav>
+      {{#if usuario}}
+        <nav>
+          <span class="usuario-logado">
+            Olá, {{usuario.nome}}
+            <form action="/logout" method="POST">
+              <button type="submit">Sair</button>
+            </form>
+          </span>
+          <a href="/">Início</a>
+          |
+          <a href="/categorias">Categorias</a>
+          |
+          <a href="/fardamentos">Fardamentos</a>
+          |
+          <a href="/movimentacoes">Movimentações</a>
+        </nav>
+      {{/if}}
 
       <hr />
 

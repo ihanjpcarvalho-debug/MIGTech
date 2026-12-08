@@ -12,10 +12,16 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-sqlite3": "^0.9.18",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-handlebars": "^9.0.6",
+    "express-session": "^1.19.0",
     "mysql2": "^3.22.5",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {

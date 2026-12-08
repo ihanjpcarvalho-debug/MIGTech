@@ -1,0 +1,25 @@
+<div class="card card-auth">
+  <h2>Criar conta</h2>
+
+  {{#if erro}}
+    <p class="alerta">{{erro}}</p>
+  {{/if}}
+
+  <form action="/registrar" method="POST" class="formulario-fardamento">
+    <label>Nome</label>
+    <input type="text" name="nome" value="{{nome}}" required />
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{email}}" required />
+
+    <label>Senha</label>
+    <input type="password" name="senha" minlength="6" required />
+
+    <label>Confirmar senha</label>
+    <input type="password" name="confirmacao" minlength="6" required />
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <p>Já tem conta? <a href="/login">Entrar</a></p>
+</div>
