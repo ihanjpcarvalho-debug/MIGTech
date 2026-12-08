@@ -62,3 +62,19 @@ SELECT * FROM Usuario;
 SELECT * FROM Usuario WHERE matricula = '2026001';
 
 SELECT * FROM Usuario WHERE perfil = 'Administrador';
+
+CREATE TABLE Fardamento (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    camisa VARCHAR(100) NOT NULL,
+    short VARCHAR(100) NOT NULL,
+    tamanho VARCHAR(10) NOT NULL DEFAULT 'P',
+    quantidade INT NOT NULL DEFAULT 1,
+    entrega DATE NOT NULL,
+    categoriaId INT NULL,
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_fardamento_categoria
+        FOREIGN KEY (categoriaId) REFERENCES Categoria(id)
+);
+
+INSERT INTO Categoria (nome) VALUES ('Normal');
