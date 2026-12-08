@@ -1,5 +1,6 @@
 const Fardamento = require("../models/Fardamento");
 const Movimentacao = require("../models/Movimentacao");
+const Movimentacao = require("../models/movimentacao");
 
 exports.listar = async (req, res) => {
   try {
@@ -20,6 +21,8 @@ exports.listar = async (req, res) => {
     res.render("movimentacao/listar", {
       movimentacoes: movimentacoes.map((item) => item.get({ plain: true })),
     });
+    const lista = movimentacoes.map((item) => item.get({ plain: true }));
+    res.render("movimentacao/listar", { movimentacoes: lista });
   } catch (erro) {
     console.error(erro);
     res.status(500).send("Erro ao listar movimentações.");
@@ -50,6 +53,7 @@ exports.salvar = async (req, res) => {
       observacao: req.body.observacao?.toString().trim() || "",
       fardamentoId: Number(req.body.fardamentoId),
     });
+
     res.redirect("/movimentacoes");
   } catch (erro) {
     console.error(erro);
@@ -63,6 +67,11 @@ exports.editar = async (req, res) => {
       Movimentacao.findByPk(req.params.id),
       Fardamento.findAll({ raw: true, order: [["id", "ASC"]] }),
     ]);
+    const movimentacao = await Movimentacao.findByPk(req.params.id);
+    const fardamentos = await Fardamento.findAll({
+      raw: true,
+      order: [["id", "ASC"]],
+    });
 
     if (!movimentacao) {
       return res.redirect("/movimentacoes");
@@ -92,6 +101,7 @@ exports.atualizar = async (req, res) => {
       },
       { where: { id: req.params.id } },
     );
+
     res.redirect("/movimentacoes");
   } catch (erro) {
     console.error(erro);
